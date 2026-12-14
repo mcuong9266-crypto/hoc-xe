@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hiểu xe từ bên trong</title>
+<meta name="claude:search" content="Ứng dụng học cấu tạo xe máy và ô tô: mỗi bộ phận có hình minh họa chuyển động, giải thích chức năng, cách hoạt động, dấu hiệu hư hỏng và mẹo bảo dưỡng. Có phần câu hỏi trắc nghiệm chấm điểm và theo dõi tiến độ học. Giống một sách giáo khoa cơ khí ô tô tương tác, cài được lên điện thoại.">
+<meta name="theme-color" content="#d62718">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@600;800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111417);--ink:light-dark(#15191c,#eef1f3);--mute:light-dark(#5b646b,#9aa5ad);
+--card:light-dark(#f1f3f4,#1b2026);--line:light-dark(#dde1e4,#2a3138);
+--red:#d62718;--redd:light-dark(#b01e12,#ff5a4a);--blue:light-dark(#1260d6,#5ea0ff);
+--metal:light-dark(#b9c2c9,#7d8a94);--metal2:light-dark(#8d99a3,#5b6872);--steel:light-dark(#dfe4e8,#a9b4bc);
+--dark:light-dark(#3a4248,#2a3036);--stg:light-dark(#e9edf0,#1a1f25);--fire:#ff8a00;--gas:#4aa8ff;--oil:#e2b100;--ok:#1a9a5a;--bad:#d62718;
+--k:1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Saira,"Be Vietnam Pro",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,7vw,52px);font-weight:800}
+h2{font-size:clamp(24px,5vw,34px);font-weight:800}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--red);color:#fff;padding-top:env(safe-area-inset-top,0px);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:10px;min-height:58px}
+header .back{background:none;border:0;font-size:26px;width:44px;height:44px;margin-left:-8px;display:none}
+header.sub .back{display:block}
+header .ttl{font:800 20px Saira,sans-serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .pts{font-weight:700;font-size:14px;background:rgba(0,0,0,.18);padding:6px 12px;border-radius:99px}
+main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs button{background:none;border:0;min-height:60px;font-size:13px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button.on{color:var(--red)}
+.hero{background:var(--red);color:#fff;padding:18px 0 30px}
+.hero p{margin:10px 0 0;max-width:34em;opacity:.92}
+.heroart{margin-top:14px;background:rgba(0,0,0,.14);border-radius:18px;overflow:hidden}
+.heroart svg{display:block;width:100%;height:auto}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:-18px}
+.cat{background:var(--card);border:0;border-radius:18px;padding:16px;text-align:left;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.cat svg{width:96px;height:72px}
+.cat b{font:800 22px Saira,sans-serif;display:block}
+.cat span{color:var(--mute);font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:9px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:9px;transition:width .4s}
+.sec{padding:26px 0 6px}
+.sec>h2{margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.part{background:var(--card);border:0;border-radius:16px;padding:0;text-align:left;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.part .th{background:var(--stg);aspect-ratio:400/260;width:100%}
+.part .th svg{width:100%;height:100%;display:block}
+.part .tx{padding:10px 14px 14px}
+.part b{display:block;font-size:17px}
+.part small{color:var(--mute);font-size:14px;display:block;line-height:1.35;margin-top:2px}
+.done{position:absolute;top:10px;right:10px;background:var(--ok);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px}
+.stage{background:var(--stg);border-bottom:1px solid var(--line)}
+.stage .wrap{padding-top:10px;padding-bottom:10px}
+[data-art] svg{display:block;width:100%;height:auto}
+.stage svg{display:block;width:100%;height:auto;max-height:62vh}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:var(--bg);min-height:44px;min-width:48px;font-weight:600}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.lead{font-size:18px;margin:16px 0 4px}
+.box{background:var(--card);border-radius:16px;padding:16px;margin-top:14px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}
+.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+.comp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.comp button{background:var(--bg);border:2px solid var(--line);border-radius:12px;text-align:left;padding:10px 12px;min-height:44px}
+.comp button.on{border-color:var(--blue)}
+.comp button b{display:block}
+.comp button span{font-size:14px;color:var(--mute);display:none}
+.comp button.on span{display:block}
+ul.dot{margin:0;padding-left:20px}ul.dot li{margin:4px 0}
+.warn h3{color:var(--redd)}
+.fact{border-left:5px solid var(--blue)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 14px}
+.hl{stroke:var(--blue)!important;stroke-width:4px!important}
+svg .lbl{font:600 11px "Be Vietnam Pro",sans-serif;fill:var(--ink)}
+svg .lbl2{font:700 13px "Be Vietnam Pro",sans-serif;fill:var(--ink)}
+svg .ln{stroke:var(--ink);stroke-width:1;opacity:.55;fill:none}
+/* quiz */
+.qcard{background:var(--card);border-radius:18px;padding:18px;margin-top:14px}
+.qprog{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;font-weight:600}
+.qq{font-size:20px;font-weight:700;margin:10px 0 14px;line-height:1.35}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;min-height:52px;font-size:17px}
+.opt.ok{border-color:var(--ok);background:light-dark(#e3f6ec,#12301f)}
+.opt.no{border-color:var(--bad);background:light-dark(#fde6e3,#3a1612)}
+.expl{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg)}
+.score{font:800 clamp(56px,14vw,96px)/1 Saira,sans-serif;color:var(--red)}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:14px}
+.pick{background:var(--card);border:0;border-radius:16px;padding:18px;text-align:left;min-height:96px}
+.pick b{font:800 20px Saira,sans-serif;display:block}
+.pick span{color:var(--mute);font-size:14px}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.stat div{background:var(--card);border-radius:14px;padding:14px}
+.stat b{font:800 32px Saira,sans-serif;display:block;color:var(--red)}
+.stat span{font-size:13px;color:var(--mute)}
+.gl dt{font-weight:700;margin-top:12px}.gl dd{margin:2px 0 0;color:var(--mute)}
+.search{width:100%;font-size:16px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;z-index:9;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+/* animations */
+.anim *{animation-play-state:running}
+.paused *{animation-play-state:paused!important}
+.spin{animation:spin calc(2s*var(--k)) linear infinite;transform-box:fill-box;transform-origin:center}
+.spinr{animation:spin calc(2s*var(--k)) linear infinite reverse;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.stage *,.part *,.heroart *{animation:none!important}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap"><button class="back" id="back" aria-label="Quay lại">‹</button><div class="ttl" id="ttl">Hiểu xe từ bên trong</div><div class="pts" id="pts">0 điểm</div></div></header>
+<main id="app"><div class="wrap"><p>Đang tải bài học…</p></div></main>
+<nav class="tabs" id="tabs">
+<button data-go="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Trang chủ</button>
+<button data-go="xe-may"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="17" r="3.5"/><circle cx="19" cy="17" r="3.5"/><path d="M5 17l4-7h6l4 7M9 10l-1-3h3M15 10l2-4h2"/></svg>Xe máy</button>
+<button data-go="o-to"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16v-3l2-5h14l2 5v3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 12h14"/></svg>Ô tô</button>
+<button data-go="hoi-dap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17.5" r=".6" fill="currentColor"/></svg>Hỏi đáp</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script src="art-moto.js"></script>
+<script src="art-car.js"></script>
+<script src="data-moto.js"></script>
+<script src="data-car.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "Hiểu xe từ bên trong",
+  "short_name": "Hiểu xe",
+  "description": "Học cấu tạo xe máy, ô tô bằng hình động và câu hỏi",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#d62718",
+  "lang": "vi",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
